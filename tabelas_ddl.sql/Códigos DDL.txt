@@ -1,0 +1,63 @@
+create database if not exists cadastro; 
+use cadastro;
+create table pessoas (
+    id int primary key auto_increment,
+    nome varchar (30),
+    idade int,
+    altura decimal(3, 2),
+    sexo enum('M', 'F'),
+    nacionalidade varchar(30) default 'Brasil',
+    peso decimal (5,2)
+);
+
+-- Adiciona uma coluna nova
+alter table pessoas add column profissao varchar(10);
+
+
+-- Apaga uma coluna
+alter table pessoas drop column profissao;
+
+
+-- Cria uma coluna depois da coluna nome
+alter table pessoas add column profissao varchar(20) after nome;
+
+
+-- Cria uma coluna na primeira posição
+alter table pessoas add codigo int first;
+
+
+-- Modifica a tabela profissao(Agora o varchar é 20, possui NOT NULL e padrão de campo vazio)
+alter table pessoas modify profissao varchar(10) NOT NULL default '';
+
+
+-- Muda o nome de uma tabela.
+-- Mudar o nome de uma coluna faz com que ela perca a configuração feita em modify(ela não possui mais a configuração NOT NULL)
+alter table pessoas
+change column profissao prof varchar(20);
+
+
+-- Renomeia a tabela
+alter table pessoas
+rename to funcionarios;
+
+
+
+
+-- Cria uma nova tabela se ela já não existir
+create table if not exists cursos(
+    nome varchar(20) NOT NULL UNIQUE, -- Unique define um nome único para cada insersção (não pode haver dois cursos nomeados "Matemática")
+    descricao text,
+    carga int UNSIGNED,-- USIGNED define que não haverá números negativos
+    totalaulas int,
+    ano year DEFAULT '2016'
+) DEFAULT CHARSET =utf8;
+
+
+describe cursos;
+
+
+alter table cursos
+add column idcurso int primary key auto_increment first;
+
+
+-- drop table cursos -- Apaga a tabela curso
