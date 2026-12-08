@@ -1,0 +1,97 @@
+use cadastro;
+-- Select por ordem alfabética
+select * from cursos 
+order by ano, nome; -- Nome ou qualquer outras coluna 
+
+-- Order by desc, Order by/Order by asc
+
+select nome, carga, ano from cursos;
+
+select * from cursos 
+where ano = '2016'
+order by nome;
+
+select * from gafanhotos;
+select * from cursos;
+
+select nome, profissao, peso from gafanhotos 
+where peso<=50
+order by nome;
+
+select * from gafanhotos
+where nacionalidade != 'Brasil'; -- ou <>
+
+
+-- Enquanto o beteween permite a seleção de faixa de valores, o in seleciona valores específicos
+select nome, carga from cursos
+where carga between 20 and 40;
+
+select nome, carga from cursos 
+where carga in (40,50);
+
+-- Or e And
+select nome, carga, totaulas from cursos
+where carga >30 and totaulas <20;
+
+select nome, carga, totaulas from cursos
+where carga >30 or totaulas <20;
+
+-- Seleciona cursos que começam com P
+select * from cursos 
+where nome like 'p%';
+
+-- ... que terminam em A
+select * from cursos 
+where nome like '%a';
+
+-- ... que tenham A em qualquer posição
+select * from cursos 
+where nome like '%a%';
+
+-- ... nomes que não possuem nem um A
+select nome from cursos 
+where nome not like '%A%';
+
+select * from gafanhotos;
+
+select distinct nacionalidade from gafanhotos;
+
+select count(nome) from cursos where carga<30;
+
+-- max - seleciona o maior
+-- min - seleciona o menor
+-- sum - soma uma quantidadade
+-- avg - retira a média
+
+select sum(totaulas) from cursos where ano = '2014';
+select avg(totaulas) from cursos where ano = '2014';
+
+select nome from gafanhotos
+where sexo = 'F';
+
+select * from gafanhotos;
+
+select * from gafanhotos
+where nascimento BETWEEN '2000/01/01' and '2015/12/31';
+
+select nome from gafanhotos
+where sexo = 'M' and profissao = 'Programador';
+
+-- Seleciona todas as mulheres que naseram no Brasil e tem a inicial J
+select * from gafanhotos
+where sexo = 'F' and nacionalidade = 'Brasil' and nome like 'J%';
+
+-- Seleciona homens que possuem Silva no nome, não são brasieliros e pesam menos que 100kg
+select nome, nacionalidade from gafanhotos
+where nome like '%Silva%' and nacionalidade != 'Brasil' and peso < 100;
+
+select max(altura) from gafanhotos
+where sexo = 'M' and nacionalidade = 'Brasil';
+
+select avg(peso) from gafanhotos;
+
+select min(peso) from gafanhotos
+where sexo = 'F' and nacionalidade != 'Brasil' and nascimento between '1990/01/01' and '2000/12/31';
+
+select count(nome) from gafanhotos
+where sexo = 'F' and altura >1.90;
